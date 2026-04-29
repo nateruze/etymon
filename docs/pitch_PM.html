@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETYMON — Product Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:    #9AB973;
+      --green-dk: #6B8B4E;
+      --cream:    #F5F5DC;
+      --brown-dk: #AF6E4D;
+      --brown-md: #D99058;
+      --brown-lt: #E5A96E;
+      --ink:      #2C2C1E;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'EB Garamond', serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+    /* ── SHARED ───────────────────────────────────────── */
+    .section-label {
+      font-family: 'Caveat', cursive;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .on-green  { color: var(--cream); opacity: 0.65; }
+    .on-cream  { color: var(--green-dk); }
+    .on-dark   { color: var(--green); opacity: 1; }
+
+    .section-headline {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 56px;
+    }
+    .on-green-h  { color: var(--cream); font-style: italic; text-align: center; }
+    .on-cream-h  { color: var(--ink); text-align: center; }
+    .on-dark-h   { color: var(--cream); font-style: italic; text-align: center; }
+
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 180px;
+      margin: 0 auto 48px;
+    }
+    .divider-line { flex: 1; height: 1px; background: currentColor; opacity: 0.2; }
+    .divider-dot  { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.35; }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      background: var(--green);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 24px;
+    }
+    .seed-field { position: absolute; inset: 0; pointer-events: none; }
+    .seed { position: absolute; opacity: 0.3; animation: float-seed linear infinite; }
+
+    @keyframes float-seed {
+      0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+      50%      { transform: translateY(-16px) rotate(6deg); opacity: 0.45; }
+    }
+    @keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @keyframes bob  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes bounce-down { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @keyframes pulse-soft { 0%,100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+    @keyframes stagger-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-row { display: flex; z-index: 1; margin-bottom: 28px; }
+    .tile {
+      position: relative; width: 72px; height: 72px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tile svg { position: absolute; inset: 0; }
+    .tile-letter {
+      font-family: 'Caveat', cursive; font-size: 42px; font-weight: 500;
+      color: var(--cream); position: relative; z-index: 1; line-height: 1; margin-top: 4px;
+    }
+    .tile-score {
+      font-family: 'Caveat', cursive; font-size: 13px; color: var(--cream); opacity: 0.7;
+      position: absolute; bottom: 8px; right: 10px; z-index: 1;
+    }
+
+    .hero-badge {
+      font-family: 'Caveat', cursive; font-size: 13px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--cream); opacity: 0.6;
+      border: 1px solid rgba(245,245,220,0.3); border-radius: 999px;
+      padding: 4px 16px; margin-bottom: 20px; z-index: 1;
+    }
+    .hero-tagline {
+      font-family: 'EB Garamond', serif; font-style: italic;
+      font-size: 28px; color: var(--cream); margin-bottom: 16px;
+      z-index: 1; text-align: center;
+    }
+    .hero-sub {
+      font-family: 'Caveat', cursive; font-size: 18px; color: var(--cream);
+      opacity: 0.7; z-index: 1; text-align: center; max-width: 480px;
+    }
+    .scroll-hint {
+      position: absolute; bottom: 32px;
+      font-family: 'Caveat', cursive; color: var(--cream); opacity: 0.5;
+      font-size: 15px; animation: bounce-down 2s ease-in-out infinite; z-index: 1;
+    }
+
+    /* ── PALETTE STRIP ────────────────────────────────── */
+    .palette-strip { display: flex; height: 7px; width: 100%; }
+    .ps { flex: 1; }
+
+    /* ── PROBLEM ──────────────────────────────────────── */
+    .problem { background: var(--ink); padding: 100px 24px; }
+    .problem-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    @media (max-width: 720px) { .problem-grid { grid-template-columns: 1fr; } }
+
+    .problem-headline {
+      font-family: 'EB Garamond', serif; font-size: clamp(30px, 4vw, 48px);
+      font-weight: 500; line-height: 1.25; color: var(--cream); margin-bottom: 24px;
+    }
+    .problem-body {
+      font-family: 'EB Garamond', serif; font-size: 18px;
+      color: rgba(245,245,220,0.65); line-height: 1.8;
+    }
+    .problem-body strong { color: var(--cream); font-weight: 600; }
+
+    .insight-list { display: flex; flex-direction: column; gap: 20px; }
+    .insight {
+      border-left: 3px solid var(--green); padding-left: 20px;
+    }
+    .insight-title {
+      font-family: 'Caveat', cursive; font-size: 19px; font-weight: 600;
+      color: var(--cream); margin-bottom: 4px;
+    }
+    .insight-body {
+      font-family: 'EB Garamond', serif; font-style: italic;
+      font-size: 15px; color: rgba(245,245,220,0.55); line-height: 1.6;
+    }
+
+    /* ── WHO IT'S FOR ─────────────────────────────────── */
+    .audience { background: var(--cream); padding: 100px 24px; }
+    .persona-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    @media (max-width: 860px) { .persona-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .persona-grid { grid-template-columns: 1fr; } }
+
+    .persona-card {
+      border: 1.5px solid rgba(154,185,115,0.35); border-radius: 14px;
+      padding: 28px 20px; text-align: center;
+      transition: border-color 0.2s;
+    }
+    .persona-card:hover { border-color: var(--green); }
+    .persona-icon { font-size: 32px; margin-bottom: 12px; }
+    .persona-name {
+      font-family: 'Caveat', cursive; font-size: 20px; font-weight: 600;
+      color: var(--green-dk); margin-bottom: 8px;
+    }
+    .persona-desc {
+      font-family: 'EB Garamond', serif; font-style: italic;
+      font-size: 15px; color: #5a5a40; line-height: 1.6;
+    }
+    .persona-need {
+      margin-top: 12px; font-family: 'Caveat', cursive; font-size: 14px;
+      color: var(--brown-dk); letter-spacing: 0.04em;
+    }
+
+    /* ── USER FLOW ────────────────────────────────────── */
+    .userflow { background: var(--green); padding: 100px 24px; }
+    .flow-steps {
+      display: flex; align-items: flex-start; gap: 0;
+      max-width: 960px; margin: 0 auto;
+      position: relative;
+    }
+    @media (max-width: 640px) { .flow-steps { flex-direction: column; align-items: center; gap: 0; } }
+
+    .flow-step { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 1; }
+    .flow-num {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid var(--cream); display: flex;
+      align-items: center; justify-content: center;
+      font-family: 'Caveat', cursive; font-size: 22px; color: var(--cream);
+      margin-bottom: 20px; background: var(--green); flex-shrink: 0;
+    }
+    .flow-arrow {
+      flex-shrink: 0; width: 60px; display: flex;
+      align-items: flex-start; justify-content: center;
+      padding-top: 13px;
+    }
+    @media (max-width: 640px) { .flow-arrow { transform: rotate(90deg); padding-top: 0; width: auto; height: 40px; align-items: center; } }
+
+    .flow-title {
+      font-family: 'Caveat', cursive; font-size: 21px; font-weight: 600;
+      color: var(--cream); margin-bottom: 8px;
+    }
+    .flow-desc {
+      font-family: 'EB Garamond', serif; font-style: italic;
+      font-size: 15px; color: rgba(245,245,220,0.7); line-height: 1.6;
+      padding: 0 8px;
+    }
+    .flow-ux-note {
+      margin-top: 12px; font-family: 'Caveat', cursive;
+      font-size: 13px; color: var(--cream);
+      background: rgba(107,139,78,0.5); border: 1px solid rgba(245,245,220,0.25);
+      border-radius: 8px; padding: 6px 12px; line-height: 1.4;
+    }
+    .flow-ux-label {
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+      opacity: 0.6; display: block; margin-bottom: 2px;
+    }
+
+    /* ── SCREENS ──────────────────────────────────────── */
+    .showcase { background: rgba(154,185,115,0.12); padding: 100px 24px; }
+    .screens-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1100px; margin: 0 auto; }
+    @media (max-width: 720px) { .screens-grid { grid-template-columns: 1fr; } }
+
+    .screen-card {
+      background: var(--green); border: 1.5px solid rgba(107,139,78,0.3);
+      border-radius: 20px; padding: 36px 28px;
+    }
+    .screen-card-label {
+      font-family: 'Caveat', cursive; font-size: 12px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--cream); opacity: 0.55; margin-bottom: 8px;
+    }
+    .screen-card-title {
+      font-family: 'EB Garamond', serif; font-size: 26px; font-weight: 500;
+      color: var(--cream); margin-bottom: 6px;
+    }
+    .screen-card-desc {
+      font-family: 'EB Garamond', serif; font-style: italic; font-size: 15px;
+      color: rgba(245,245,220,0.72); margin-bottom: 8px; line-height: 1.65;
+    }
+    .screen-ux-callout {
+      border-top: 1px solid rgba(245,245,220,0.15); margin-top: 16px; padding-top: 14px;
+    }
+    .screen-ux-callout-label {
+      font-family: 'Caveat', cursive; font-size: 12px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--cream); opacity: 0.5; margin-bottom: 4px;
+    }
+    .screen-ux-callout-text {
+      font-family: 'EB Garamond', serif; font-size: 15px;
+      color: rgba(245,245,220,0.65); line-height: 1.6;
+    }
+    .screen-ux-callout-text strong { color: var(--cream); font-style: normal; font-weight: 600; }
+
+    /* mock ui */
+    .landing-mock {
+      position: relative; height: 220px; border-radius: 12px; overflow: hidden;
+      background: var(--green); border: 1px solid rgba(245,245,220,0.15);
+      margin-top: 24px;
+    }
+    .mini-tile-row { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; }
+    .mini-tile { width: 26px; height: 26px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .mini-tile span { font-family: 'Caveat', cursive; font-size: 16px; color: var(--cream); font-weight: 500; position: relative; z-index: 1; }
+    .mock-seed { position: absolute; animation: float-seed linear infinite; }
+
+    .tree-mock {
+      height: 220px; border-radius: 12px; background: var(--green);
+      border: 1px solid rgba(245,245,220,0.15); display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 0; position: relative; margin-top: 24px;
+    }
+    .tree-node {
+      border-radius: 10px; padding: 9px 22px; border: 1.5px solid var(--cream);
+      text-align: center; position: relative; z-index: 1; min-width: 130px;
+    }
+    .tree-node-word { font-family: 'Caveat', cursive; font-size: 18px; font-weight: 600; color: var(--cream); }
+    .tree-node-meta { font-family: 'EB Garamond', serif; font-size: 11px; color: var(--cream); opacity: 0.65; font-style: italic; }
+    .tree-connector { width: 2px; height: 24px; background: repeating-linear-gradient(to bottom, var(--cream) 0, var(--cream) 3px, transparent 3px, transparent 7px); opacity: 0.45; }
+    .tree-sibling-row { display: flex; align-items: center; gap: 6px; }
+    .sibling-node { border-radius: 8px; padding: 6px 12px; border: 1px solid rgba(245,245,220,0.4); background: var(--brown-lt); min-width: 78px; text-align: center; }
+    .sibling-node span { font-family: 'Caveat', cursive; font-size: 13px; color: var(--cream); }
+    .branch-line { width: 16px; height: 1px; background: rgba(245,245,220,0.35); }
+
+    /* ── DESIGN DECISIONS ─────────────────────────────── */
+    .decisions { background: var(--ink); padding: 100px 24px; }
+    .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1100px; margin: 0 auto; }
+    @media (max-width: 640px) { .decision-grid { grid-template-columns: 1fr; } }
+
+    .decision-card {
+      border: 1px solid rgba(245,245,220,0.1); border-radius: 16px; padding: 32px 28px;
+      position: relative; overflow: hidden;
+    }
+    .decision-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .dc-green::before  { background: var(--green); }
+    .dc-brown::before  { background: var(--brown-md); }
+    .dc-cream::before  { background: var(--cream); }
+    .dc-dk::before     { background: var(--green-dk); }
+
+    .decision-num { font-family: 'Caveat', cursive; font-size: 44px; font-weight: 700; color: rgba(245,245,220,0.06); line-height: 1; margin-bottom: 10px; }
+    .decision-title { font-family: 'EB Garamond', serif; font-size: 22px; font-weight: 600; color: var(--cream); margin-bottom: 10px; }
+    .decision-body { font-family: 'EB Garamond', serif; font-size: 16px; color: rgba(245,245,220,0.6); line-height: 1.75; }
+    .decision-body em { color: var(--green); font-style: normal; font-weight: 600; }
+
+    .decision-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .dtag {
+      font-family: 'Caveat', cursive; font-size: 13px; padding: 3px 11px;
+      border-radius: 999px; border: 1px solid; letter-spacing: 0.04em;
+    }
+    .dtag-ux { color: var(--green); border-color: rgba(154,185,115,0.4); }
+    .dtag-pm { color: var(--brown-lt); border-color: rgba(229,169,110,0.4); }
+
+    /* ── ANIMATIONS RATIONALE ─────────────────────────── */
+    .anim-section { background: var(--cream); padding: 100px 24px; }
+    .anim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    @media (max-width: 760px) { .anim-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 481px) and (max-width: 760px) { .anim-grid { grid-template-columns: 1fr 1fr; } }
+
+    .anim-card {
+      border-radius: 14px; padding: 28px 22px;
+      background: var(--green);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .anim-icon { display: flex; align-items: center; justify-content: center; height: 56px; }
+    .anim-name { font-family: 'Caveat', cursive; font-size: 19px; font-weight: 600; color: var(--cream); }
+    .anim-what { font-family: 'EB Garamond', serif; font-style: italic; font-size: 14px; color: rgba(245,245,220,0.6); }
+    .anim-why { font-family: 'EB Garamond', serif; font-size: 15px; color: rgba(245,245,220,0.85); line-height: 1.65; }
+    .anim-why strong { color: var(--cream); font-weight: 600; }
+    .anim-divider { height: 1px; background: rgba(245,245,220,0.15); }
+
+    /* ── ROADMAP ──────────────────────────────────────── */
+    .roadmap { background: var(--cream); padding: 100px 24px; }
+    .roadmap-track {
+      max-width: 860px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0;
+      position: relative;
+    }
+    .roadmap-track::before {
+      content: '';
+      position: absolute;
+      left: 22px; top: 22px; bottom: 22px;
+      width: 1px;
+      background: repeating-linear-gradient(to bottom, var(--green) 0, var(--green) 5px, transparent 5px, transparent 10px);
+      opacity: 0.4;
+    }
+    .roadmap-phase { display: flex; gap: 28px; align-items: flex-start; padding-bottom: 40px; }
+    .roadmap-dot {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Caveat', cursive; font-size: 16px; font-weight: 600;
+      position: relative; z-index: 1;
+    }
+    .dot-now    { background: var(--green); color: var(--cream); }
+    .dot-next   { background: var(--cream); border: 1.5px solid var(--green); color: var(--green-dk); }
+    .dot-future { background: var(--cream); border: 1.5px dashed var(--green-dk); color: var(--green-dk); opacity: 0.6; }
+
+    .roadmap-content { flex: 1; padding-top: 8px; }
+    .roadmap-phase-label {
+      font-family: 'Caveat', cursive; font-size: 13px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--green-dk); opacity: 0.7; margin-bottom: 4px;
+    }
+    .roadmap-phase-title {
+      font-family: 'EB Garamond', serif; font-size: 22px; font-weight: 600;
+      color: var(--ink); margin-bottom: 8px;
+    }
+    .roadmap-phase-desc {
+      font-family: 'EB Garamond', serif; font-size: 16px; font-style: italic;
+      color: #5a5a40; line-height: 1.7; margin-bottom: 12px;
+    }
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .feature-pill {
+      font-family: 'Caveat', cursive; font-size: 14px;
+      padding: 4px 14px; border-radius: 999px;
+      border: 1px solid var(--green); color: var(--green-dk); background: transparent;
+    }
+    .feature-pill.done { background: var(--green); color: var(--cream); border-color: var(--green); }
+    .feature-pill.dim  { opacity: 0.45; border-style: dashed; }
+
+    /* success metrics */
+    .metrics-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-top: 48px; padding-top: 48px;
+      border-top: 1px solid rgba(154,185,115,0.25);
+    }
+    @media (max-width: 600px) { .metrics-row { grid-template-columns: 1fr; } }
+
+    .metric-card { text-align: center; padding: 24px 16px; }
+    .metric-num {
+      font-family: 'Caveat', cursive; font-size: 40px; font-weight: 700;
+      color: var(--green-dk); line-height: 1; margin-bottom: 6px;
+    }
+    .metric-label {
+      font-family: 'EB Garamond', serif; font-size: 15px; font-style: italic;
+      color: #5a5a40; line-height: 1.5;
+    }
+    .metric-note {
+      font-family: 'Caveat', cursive; font-size: 13px;
+      color: var(--green-dk); opacity: 0.6; margin-top: 4px;
+    }
+
+    /* ── STACK ────────────────────────────────────────── */
+    .stack-section { background: var(--ink); padding: 80px 24px; text-align: center; }
+    .stack-inner { max-width: 700px; margin: 0 auto; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
+    .badge { font-family: 'Caveat', cursive; font-size: 16px; padding: 7px 18px; border-radius: 999px; border: 1.5px solid currentColor; }
+    .badge-react  { color: #61DAFB; border-color: #61DAFB; }
+    .badge-ts     { color: #3178C6; border-color: #3178C6; }
+    .badge-motion { color: var(--brown-lt); border-color: var(--brown-lt); }
+    .badge-vite   { color: #646CFF; border-color: #646CFF; }
+    .badge-tw     { color: #38BDF8; border-color: #38BDF8; }
+    .badge-be     { color: var(--green); border-color: var(--green); }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer { background: var(--green); padding: 64px 24px; text-align: center; position: relative; overflow: hidden; }
+    .footer-logo { display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .footer-tagline { font-family: 'EB Garamond', serif; font-style: italic; font-size: 20px; color: var(--cream); opacity: 0.8; margin-bottom: 6px; }
+    .footer-note { font-family: 'Caveat', cursive; font-size: 14px; color: var(--cream); opacity: 0.45; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="seed-field" aria-hidden="true"></div>
+
+  <p class="hero-badge">product pitch · UX/UI · frontend prototype</p>
+
+  <div class="logo-row">
+    <div class="tile" style="transform:rotate(1.5deg)">
+      <svg width="72" height="72" viewBox="0 0 56 56"><path d="M 3,2 Q 28,1, 53,3 Q 54,28, 53,53 Q 28,54, 3,53 Q 2,28, 3,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="tile-letter">e</span><span class="tile-score">1</span>
+    </div>
+    <div class="tile" style="transform:rotate(-2deg); margin-left:-5px">
+      <svg width="72" height="72" viewBox="0 0 56 56"><path d="M 2,3 Q 27,2, 54,2 Q 53,27, 54,54 Q 28,53, 2,54 Q 3,28, 2,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="tile-letter">t</span><span class="tile-score">1</span>
+    </div>
+    <div class="tile" style="transform:rotate(0.5deg); margin-left:-5px">
+      <svg width="72" height="72" viewBox="0 0 56 56"><path d="M 2,2 Q 28,3, 54,3 Q 54,28, 53,54 Q 27,53, 3,53 Q 2,27, 2,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="tile-letter">y</span><span class="tile-score">4</span>
+    </div>
+    <div class="tile" style="transform:rotate(-1deg); margin-left:-5px">
+      <svg width="72" height="72" viewBox="0 0 56 56"><path d="M 3,3 Q 28,2, 54,2 Q 53,28, 54,53 Q 28,54, 2,53 Q 3,27, 3,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="tile-letter">m</span><span class="tile-score">3</span>
+    </div>
+    <div class="tile" style="transform:rotate(1deg); margin-left:-5px">
+      <svg width="72" height="72" viewBox="0 0 56 56"><path d="M 2,3 Q 28,2, 53,2 Q 54,27, 53,53 Q 27,54, 3,54 Q 2,28, 2,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="tile-letter">o</span><span class="tile-score">1</span>
+    </div>
+    <div class="tile" style="transform:rotate(-1.5deg); margin-left:-5px">
+      <svg width="72" height="72" viewBox="0 0 56 56"><path d="M 3,2 Q 27,3, 54,3 Q 53,28, 54,54 Q 28,53, 2,54 Q 3,27, 3,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="tile-letter">n</span><span class="tile-score">1</span>
+    </div>
+  </div>
+
+  <p class="hero-tagline">trace the roots of language</p>
+  <p class="hero-sub">a visual etymology explorer — designed for curiosity, not lookup</p>
+  <p class="scroll-hint">↓ the full product story</p>
+</section>
+
+<div class="palette-strip">
+  <div class="ps" style="background:#AF6E4D"></div>
+  <div class="ps" style="background:#D99058"></div>
+  <div class="ps" style="background:#E5A96E"></div>
+  <div class="ps" style="background:#9AB973"></div>
+  <div class="ps" style="background:#6B8B4E"></div>
+  <div class="ps" style="background:#F5F5DC"></div>
+  <div class="ps" style="background:#2C2C1E"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PROBLEM
+════════════════════════════════════════════════════ -->
+<section class="problem">
+  <div class="problem-grid">
+    <div>
+      <p class="section-label on-dark">the problem</p>
+      <h2 class="problem-headline">Etymology resources exist. None of them invite you to stay.</h2>
+      <p class="problem-body">
+        Wiktionary, the OED, and Etymonline are invaluable — but they're built for <strong>lookup, not exploration</strong>.
+        Walls of text, nested citations, no sense of journey. You find what you searched for, then you leave.
+        <br><br>
+        Language is alive. Its history should feel that way.
+      </p>
+    </div>
+    <div class="insight-list">
+      <div class="insight">
+        <div class="insight-title">No visual hierarchy of time</div>
+        <div class="insight-body">Existing tools list etymology linearly as text. There's no sense of depth — a Latin root feels as present as the modern English word.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-title">Cognates are buried</div>
+        <div class="insight-body">"origin" is related to "origen" (Spanish) and "origine" (French) — this cross-language connection is rarely surfaced visually.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-title">No entry point for casual curiosity</div>
+        <div class="insight-body">There's no equivalent of "browse by feeling." Word nerds, writers, and students have nowhere to wander.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-title">Zero delight</div>
+        <div class="insight-body">Etymology is inherently fascinating. Nothing in today's tools reflects that.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     WHO IT'S FOR
+════════════════════════════════════════════════════ -->
+<section class="audience">
+  <div class="inner" style="text-align:center;">
+    <p class="section-label on-cream" style="text-align:center;">target users</p>
+    <h2 class="section-headline on-cream-h">Four people who've felt this gap.</h2>
+
+    <div class="persona-grid">
+      <div class="persona-card">
+        <div class="persona-icon">✍️</div>
+        <div class="persona-name">The Writer</div>
+        <p class="persona-desc">Reaches for the exact word. Wants to know what a word originally meant before using it deliberately.</p>
+        <p class="persona-need">job: find weight, not just definition</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">📚</div>
+        <div class="persona-name">The Student</div>
+        <p class="persona-desc">Learning Latin, Greek, or a romance language. Seeing shared roots makes vocabulary stick.</p>
+        <p class="persona-need">job: connect patterns across languages</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">🧩</div>
+        <div class="persona-name">The Word Nerd</div>
+        <p class="persona-desc">Solves crosswords, plays Wordle, reads dictionaries for fun. Wants an exploratory experience, not a reference.</p>
+        <p class="persona-need">job: browse and be surprised</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">🌍</div>
+        <div class="persona-name">The Polyglot</div>
+        <p class="persona-desc">Speaks multiple languages. Fascinated by cognates — words that share a root across French, Spanish, Italian, German.</p>
+        <p class="persona-need">job: see language as a family, not silos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     USER FLOW
+════════════════════════════════════════════════════ -->
+<section class="userflow">
+  <div class="inner" style="text-align:center;">
+    <p class="section-label on-green" style="text-align:center;">user flow</p>
+    <h2 class="section-headline on-green-h">Three moments. One arc.</h2>
+
+    <div class="flow-steps">
+
+      <!-- Step 1 -->
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <svg width="48" height="56" viewBox="0 0 60 80" style="margin-bottom:16px; animation: sway 3s ease-in-out infinite;">
+          <path d="M 30 5 Q 45 10, 50 30 Q 52 45, 48 55 Q 42 68, 30 72 Q 18 68, 12 55 Q 8 45, 10 30 Q 15 10, 30 5 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+          <path d="M 30 12 Q 30 30, 30 62" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+          <path d="M 23 16 Q 23 34, 23 60" fill="none" stroke="#F5F5DC" stroke-width="1.1"/>
+          <path d="M 37 16 Q 37 34, 37 60" fill="none" stroke="#F5F5DC" stroke-width="1.1"/>
+        </svg>
+        <div class="flow-title">Land & Wander</div>
+        <p class="flow-desc">The seed field greets you. No search bar, no instructions. Words float — you pick one that catches you.</p>
+        <div class="flow-ux-note">
+          <span class="flow-ux-label">UX intent</span>
+          No directed task → reduces anxiety, invites exploration over retrieval
+        </div>
+      </div>
+
+      <!-- arrow -->
+      <div class="flow-arrow">
+        <svg width="32" height="20" viewBox="0 0 32 20" style="animation: bob 2s ease-in-out infinite;">
+          <path d="M 0 10 L 24 10 M 18 4 L 26 10 L 18 16" fill="none" stroke="#F5F5DC" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <svg width="48" height="56" viewBox="0 0 90 110" style="margin-bottom:16px;">
+          <path d="M 45 18 Q 30 15, 25 25 Q 28 35, 45 30 Z" fill="none" stroke="#F5F5DC" stroke-width="1.4"/>
+          <path d="M 45 18 Q 60 15, 65 25 Q 62 35, 45 30 Z" fill="none" stroke="#F5F5DC" stroke-width="1.4"/>
+          <path d="M 45 30 Q 42 40, 45 50" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+          <path d="M 35 50 Q 28 52, 25 60 Q 28 70, 35 72 Q 40 72, 45 70" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+          <path d="M 55 50 Q 62 52, 65 60 Q 62 70, 55 72 Q 50 72, 45 70" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+          <path d="M 35 72 Q 30 78, 25 85" fill="none" stroke="#F5F5DC" stroke-width="1.1"/>
+          <path d="M 45 72 Q 45 82, 45 90" fill="none" stroke="#F5F5DC" stroke-width="1.1"/>
+          <path d="M 55 72 Q 60 78, 65 85" fill="none" stroke="#F5F5DC" stroke-width="1.1"/>
+        </svg>
+        <div class="flow-title">Plant & Grow</div>
+        <p class="flow-desc">Click a seed and it transitions into an etymology tree — the word's full timeline, root to present, staged with animation.</p>
+        <div class="flow-ux-note">
+          <span class="flow-ux-label">UX intent</span>
+          Staggered reveal builds context gradually, not all at once
+        </div>
+      </div>
+
+      <!-- arrow -->
+      <div class="flow-arrow">
+        <svg width="32" height="20" viewBox="0 0 32 20" style="animation: bob 2s ease-in-out infinite; animation-delay: 0.3s;">
+          <path d="M 0 10 L 24 10 M 18 4 L 26 10 L 18 16" fill="none" stroke="#F5F5DC" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <svg width="52" height="52" viewBox="0 0 60 60" style="margin-bottom:16px; animation: sway 2.5s ease-in-out infinite;">
+          <path d="M 25 18 Q 15 15, 8 20 Q 5 28, 12 32 Q 20 30, 25 25" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+          <path d="M 32 15 Q 42 12, 48 18 Q 52 26, 45 30 Q 37 28, 32 23" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+          <circle cx="28" cy="35" r="5.5" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+          <circle cx="37" cy="37" r="5" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+          <circle cx="20" cy="37" r="5" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+          <line x1="28" y1="29.5" x2="28" y2="25" stroke="#F5F5DC" stroke-width="0.9"/>
+          <line x1="37" y1="32" x2="33" y2="27" stroke="#F5F5DC" stroke-width="0.9"/>
+          <line x1="20" y1="32" x2="24" y2="27" stroke="#F5F5DC" stroke-width="0.9"/>
+        </svg>
+        <div class="flow-title">Branch & Discover</div>
+        <p class="flow-desc">Drag branch handles to reveal siblings. Tap the berry for usage. Follow the bee to cognates in five languages.</p>
+        <div class="flow-ux-note">
+          <span class="flow-ux-label">UX intent</span>
+          Progressive disclosure keeps the tree clean; depth is always one gesture away
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SCREENS
+════════════════════════════════════════════════════ -->
+<section class="showcase" style="background: rgba(154,185,115,0.08); padding: 100px 24px;">
+  <p class="section-label on-cream" style="text-align:center;">the two screens</p>
+  <h2 class="section-headline on-cream-h" style="font-style:italic;">Designed around the journey, not the data.</h2>
+
+  <div class="screens-grid">
+    <div class="screen-card">
+      <p class="screen-card-label">screen 01</p>
+      <h3 class="screen-card-title">The Seed Field</h3>
+      <p class="screen-card-desc">Words float organically across the canvas — positioned using Poisson-disk sampling so nothing feels crowded or grid-like. Hover to sprout. Click to enter.</p>
+      <div class="screen-ux-callout">
+        <p class="screen-ux-callout-label">UX decision</p>
+        <p class="screen-ux-callout-text">No search bar on landing is intentional. <strong>Removing the input field removes the pressure to know what to search for</strong> — it converts a retrieval task into an exploratory one. The CTA "enter a seed word to explore its tree" is deliberately open-ended.</p>
+      </div>
+      <div class="landing-mock">
+        <div class="mini-tile-row">
+          <div class="mini-tile"><svg width="26" height="26" viewBox="0 0 56 56"><path d="M 3,2 Q 28,1, 53,3 Q 54,28, 53,53 Q 28,54, 3,53 Q 2,28, 3,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg><span>e</span></div>
+          <div class="mini-tile"><svg width="26" height="26" viewBox="0 0 56 56"><path d="M 2,3 Q 27,2, 54,2 Q 53,27, 54,54 Q 28,53, 2,54 Q 3,28, 2,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg><span>t</span></div>
+          <div class="mini-tile"><svg width="26" height="26" viewBox="0 0 56 56"><path d="M 2,2 Q 28,3, 54,3 Q 54,28, 53,54 Q 27,53, 3,53 Q 2,27, 2,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg><span>y</span></div>
+          <div class="mini-tile"><svg width="26" height="26" viewBox="0 0 56 56"><path d="M 3,3 Q 28,2, 54,2 Q 53,28, 54,53 Q 28,54, 2,53 Q 3,27, 3,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg><span>m</span></div>
+          <div class="mini-tile"><svg width="26" height="26" viewBox="0 0 56 56"><path d="M 2,3 Q 28,2, 53,2 Q 54,27, 53,53 Q 27,54, 3,54 Q 2,28, 2,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg><span>o</span></div>
+          <div class="mini-tile"><svg width="26" height="26" viewBox="0 0 56 56"><path d="M 3,2 Q 27,3, 54,3 Q 53,28, 54,54 Q 28,53, 2,54 Q 3,27, 3,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg><span>n</span></div>
+        </div>
+        <span class="mock-seed" style="left:11%; top:40%; font-family:'Caveat',cursive; font-size:15px; color:#F5F5DC; animation-duration:3.2s;">origin</span>
+        <span class="mock-seed" style="left:56%; top:30%; font-family:'Caveat',cursive; font-size:15px; color:#F5F5DC; animation-duration:2.8s; animation-delay:0.4s;">root</span>
+        <span class="mock-seed" style="left:30%; top:60%; font-family:'Caveat',cursive; font-size:15px; color:#F5F5DC; animation-duration:3.5s; animation-delay:0.8s;">source</span>
+        <span class="mock-seed" style="left:70%; top:55%; font-family:'Caveat',cursive; font-size:15px; color:#F5F5DC; animation-duration:3s; animation-delay:0.2s;">ancient</span>
+        <span class="mock-seed" style="left:47%; top:73%; font-family:'Caveat',cursive; font-size:15px; color:#F5F5DC; animation-duration:2.6s; animation-delay:1s;">derive</span>
+        <div style="position:absolute; left:62%; top:32%; display:flex; flex-direction:column; align-items:center; opacity:0.85; animation:pulse-soft 3s ease-in-out infinite;">
+          <svg width="44" height="54" viewBox="0 0 90 110">
+            <path d="M 45 18 Q 30 15, 25 25 Q 28 35, 45 30 Z" fill="none" stroke="#F5F5DC" stroke-width="1.4"/>
+            <path d="M 45 18 Q 60 15, 65 25 Q 62 35, 45 30 Z" fill="none" stroke="#F5F5DC" stroke-width="1.4"/>
+            <path d="M 45 30 Q 42 40, 45 50" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+            <path d="M 35 50 Q 28 52, 25 60 Q 28 70, 35 72 Q 40 72, 45 70" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+            <path d="M 55 50 Q 62 52, 65 60 Q 62 70, 55 72 Q 50 72, 45 70" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+            <path d="M 35 72 Q 30 78, 25 83" fill="none" stroke="#F5F5DC" stroke-width="1.1"/>
+            <path d="M 45 72 Q 45 80, 45 90" fill="none" stroke="#F5F5DC" stroke-width="1.1"/>
+            <path d="M 55 72 Q 60 78, 65 83" fill="none" stroke="#F5F5DC" stroke-width="1.1"/>
+          </svg>
+          <span style="font-family:'Caveat',cursive; font-size:13px; color:#F5F5DC; margin-top:2px;">root ←hover</span>
+        </div>
+        <p style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%); font-family:'EB Garamond',serif; font-style:italic; font-size:12px; color:#F5F5DC; opacity:0.6; white-space:nowrap;">enter a seed word to explore its tree</p>
+      </div>
+    </div>
+
+    <div class="screen-card">
+      <p class="screen-card-label">screen 02</p>
+      <h3 class="screen-card-title">The Etymology Tree</h3>
+      <p class="screen-card-desc">A word's journey through time, root to present. Each node is a moment in linguistic history. Siblings, cognates, and usage live in the periphery — present but not pushy.</p>
+      <div class="screen-ux-callout">
+        <p class="screen-ux-callout-label">UX decision</p>
+        <p class="screen-ux-callout-text">The tree reads <strong>top-to-bottom = oldest-to-newest</strong>, mirroring how we read time. Node colour deepens from terracotta (ancient) to sage (modern) — so temporal position is communicated without a legend.</p>
+      </div>
+      <div class="tree-mock">
+        <div class="tree-node" style="background:#AF6E4D;">
+          <div class="tree-node-word">origo</div>
+          <div class="tree-node-meta">Latin · 1400s · "beginning"</div>
+          <div style="position:absolute; left:-22px; top:50%; transform:translateY(-50%); opacity:0.7;">
+            <svg width="20" height="28" viewBox="0 0 60 80"><path d="M 50 10 Q 50 30, 50 50 Q 50 60, 50 70 L 25 55 Q 8 45, 0 40 L 25 25 Z" fill="transparent" stroke="#F5F5DC" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="tree-connector"></div>
+        <div class="tree-sibling-row">
+          <div class="sibling-node"><span>aboriginal</span></div>
+          <div class="branch-line"></div>
+          <div class="tree-node" style="background:#D99058;">
+            <div class="tree-node-word">originem</div>
+            <div class="tree-node-meta">Latin · 1500s</div>
+          </div>
+          <div class="branch-line"></div>
+          <div class="sibling-node"><span>originate</span></div>
+        </div>
+        <div class="tree-connector"></div>
+        <div class="tree-node" style="background:#6B8B4E; position:relative;">
+          <div class="tree-node-word">origin</div>
+          <div class="tree-node-meta">English · 1600s · "source"</div>
+          <div style="position:absolute; right:-18px; top:-12px; opacity:0.8;">
+            <svg width="24" height="24" viewBox="0 0 60 60">
+              <circle cx="28" cy="35" r="5.5" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+              <circle cx="37" cy="37" r="5" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+              <circle cx="20" cy="37" r="5" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+              <line x1="28" y1="29.5" x2="28" y2="24" stroke="#F5F5DC" stroke-width="1"/>
+              <line x1="37" y1="32" x2="33" y2="27" stroke="#F5F5DC" stroke-width="1"/>
+              <line x1="20" y1="32" x2="24" y2="27" stroke="#F5F5DC" stroke-width="1"/>
+            </svg>
+          </div>
+          <div style="position:absolute; bottom:-20px; left:50%; transform:translateX(-50%); opacity:0.7; animation:bob 2s ease-in-out infinite;">
+            <svg width="20" height="20" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="8" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+              <path d="M 15 15 Q 12 12, 10 10 M 25 15 Q 28 12, 30 10" stroke="#F5F5DC" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     DESIGN DECISIONS (UX + PM framing)
+════════════════════════════════════════════════════ -->
+<section class="decisions">
+  <div class="decisions-inner inner">
+    <p class="section-label on-dark" style="text-align:center;">design decisions</p>
+    <h2 class="section-headline on-dark-h">Every choice has a reason.</h2>
+
+    <div class="decision-grid">
+
+      <div class="decision-card dc-green">
+        <div class="decision-num">01</div>
+        <h3 class="decision-title">The Botanical Metaphor</h3>
+        <p class="decision-body">
+          Etymology literally means "the study of roots." Every visual choice follows: words are <em>seeds</em>,
+          histories are <em>trees</em>, related words are <em>siblings on a branch</em>, cross-language spread is <em>pollination</em>.
+          When the metaphor is consistent and complete, <em>the UI teaches itself</em> — no onboarding needed.
+        </p>
+        <div class="decision-tags">
+          <span class="dtag dtag-ux">UX · mental model</span>
+          <span class="dtag dtag-pm">PM · zero onboarding cost</span>
+        </div>
+      </div>
+
+      <div class="decision-card dc-brown">
+        <div class="decision-num">02</div>
+        <h3 class="decision-title">Progressive Disclosure</h3>
+        <p class="decision-body">
+          The tree starts minimal. Siblings hide behind draggable branch handles. Usage examples tuck inside berries.
+          Cognates wait beneath a bee icon.
+          <em>Nothing crowds the first view</em> — information reveals only when reached for.
+          This respects the user's attention and makes discovery feel earned.
+        </p>
+        <div class="decision-tags">
+          <span class="dtag dtag-ux">UX · information architecture</span>
+          <span class="dtag dtag-ux">UX · cognitive load</span>
+        </div>
+      </div>
+
+      <div class="decision-card dc-cream">
+        <div class="decision-num">03</div>
+        <h3 class="decision-title">Colour = Time</h3>
+        <p class="decision-body">
+          Node colour maps to temporal depth without a legend: terracotta for ancient roots,
+          warm amber for transitional forms, sage green for the modern word.
+          <em>The palette does explanatory work</em>, reducing the need for instructional text
+          and making the timeline scannable at a glance.
+        </p>
+        <div class="decision-tags">
+          <span class="dtag dtag-ux">UX · visual encoding</span>
+          <span class="dtag dtag-pm">PM · reduces learning curve</span>
+        </div>
+      </div>
+
+      <div class="decision-card dc-dk">
+        <div class="decision-num">04</div>
+        <h3 class="decision-title">Hand-Drawn Over Polished</h3>
+        <p class="decision-body">
+          Wiggling SVG tile borders, slight rotations, Caveat for display, EB Garamond for body.
+          The imperfection is deliberate — it signals age and craft, mirroring how language itself evolves organically.
+          It also <em>differentiates against dictionary-style sterility</em>, which is exactly what we're competing against.
+        </p>
+        <div class="decision-tags">
+          <span class="dtag dtag-ux">UX · brand personality</span>
+          <span class="dtag dtag-pm">PM · market differentiation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ANIMATION RATIONALE
+════════════════════════════════════════════════════ -->
+<section class="anim-section">
+  <div class="inner">
+    <p class="comp-label" style="font-family:'Caveat',cursive; font-size:14px; letter-spacing:0.22em; text-transform:uppercase; color:var(--green-dk); margin-bottom:14px; text-align:center;">animation rationale</p>
+    <h2 style="font-family:'EB Garamond',serif; font-size:clamp(26px,4vw,42px); font-weight:500; color:var(--ink); text-align:center; font-style:italic; margin-bottom:56px;">Every motion earns its place.</h2>
+
+    <div class="anim-grid">
+
+      <div class="anim-card">
+        <div class="anim-icon">
+          <svg width="40" height="52" viewBox="0 0 60 80" style="animation: sway 3s ease-in-out infinite;">
+            <path d="M 30 5 Q 45 10, 50 30 Q 52 45, 48 55 Q 42 68, 30 72 Q 18 68, 12 55 Q 8 45, 10 30 Q 15 10, 30 5 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+            <path d="M 30 12 Q 30 30, 30 62" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="anim-name">Floating Seeds</div>
+        <div class="anim-what">each seed bobs on its own rhythm</div>
+        <div class="anim-divider"></div>
+        <div class="anim-why"><strong>Why:</strong> Subtle, unsynchronised movement signals the page is alive without demanding attention. It also implies the words are waiting — ready to be picked, not filed away.</div>
+      </div>
+
+      <div class="anim-card">
+        <div class="anim-icon">
+          <svg width="44" height="44" viewBox="0 0 56 56" style="animation: sway 2.5s ease-in-out infinite;">
+            <rect x="4" y="4" width="48" height="48" rx="6" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+            <path d="M 4 28 Q 30 26, 52 28" fill="none" stroke="#F5F5DC" stroke-width="0.7" opacity="0.4"/>
+            <path d="M 18 4 Q 16 16, 18 28 Q 20 40, 18 52" fill="none" stroke="#F5F5DC" stroke-width="0.7" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="anim-name">Page Transition</div>
+        <div class="anim-what">scale + fade between screens</div>
+        <div class="anim-divider"></div>
+        <div class="anim-why"><strong>Why:</strong> The landing scales slightly out as the tree scales in — a spatial metaphor for zooming in on a single word. <strong>It communicates navigation direction</strong> without a breadcrumb trail.</div>
+      </div>
+
+      <div class="anim-card">
+        <div class="anim-icon">
+          <svg width="44" height="44" viewBox="0 0 56 56">
+            <line x1="28" y1="4" x2="28" y2="52" stroke="#F5F5DC" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="28" cy="12" r="5" fill="none" stroke="#F5F5DC" stroke-width="1.2" opacity="0.4"/>
+            <circle cx="28" cy="28" r="6" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+            <circle cx="28" cy="46" r="7" fill="none" stroke="#F5F5DC" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div class="anim-name">Staggered Tree Build</div>
+        <div class="anim-what">nodes appear sequentially, oldest first</div>
+        <div class="anim-divider"></div>
+        <div class="anim-why"><strong>Why:</strong> Staged entry lets each node land before the next appears. It <strong>guides reading order</strong> and gives the user a moment to absorb each historical step — turning a data list into a felt narrative.</div>
+      </div>
+
+      <div class="anim-card">
+        <div class="anim-icon">
+          <svg width="48" height="36" viewBox="0 0 80 48">
+            <rect x="4" y="12" width="36" height="24" rx="5" fill="none" stroke="#F5F5DC" stroke-width="1.2" opacity="0.4"/>
+            <rect x="44" y="4" width="32" height="40" rx="5" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+            <path d="M 40 24 L 46 24" fill="none" stroke="#F5F5DC" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M 36 24 L 26 18 M 36 24 L 26 30" fill="none" stroke="#F5F5DC" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="anim-name">Branch Drag Reveal</div>
+        <div class="anim-what">drag handle to expand siblings</div>
+        <div class="anim-divider"></div>
+        <div class="anim-why"><strong>Why:</strong> Dragging rather than tapping adds <strong>physical weight to the action</strong> — you literally pull a branch aside. It reinforces the tree metaphor and makes the interaction feel distinctly non-web.</div>
+      </div>
+
+      <div class="anim-card">
+        <div class="anim-icon">
+          <svg width="52" height="40" viewBox="0 0 80 56">
+            <path d="M 8 28 L 56 28" fill="none" stroke="#F5F5DC" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+            <rect x="56" y="8" width="20" height="40" rx="4" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+            <circle cx="24" cy="28" r="8" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="anim-name">Ribbon Unfurl</div>
+        <div class="anim-what">envelope + berry slide open on click</div>
+        <div class="anim-divider"></div>
+        <div class="anim-why"><strong>Why:</strong> The width-expand animation mimics <strong>unrolling a scroll or opening an envelope</strong> — consistent with the manuscript aesthetic. The node shifts to make room, so nothing is obscured.</div>
+      </div>
+
+      <div class="anim-card">
+        <div class="anim-icon">
+          <svg width="44" height="44" viewBox="0 0 40 40" style="animation: bob 2.5s ease-in-out infinite;">
+            <circle cx="20" cy="20" r="8" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+            <path d="M 15 15 Q 12 12, 10 10 M 25 15 Q 28 12, 30 10" stroke="#F5F5DC" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="2" fill="none" stroke="#F5F5DC" stroke-width="1" opacity="0.6"/>
+            <circle cx="22" cy="18" r="2" fill="none" stroke="#F5F5DC" stroke-width="1" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="anim-name">Bee Float + Scatter</div>
+        <div class="anim-what">bee bobs, cognates scatter into view</div>
+        <div class="anim-divider"></div>
+        <div class="anim-why"><strong>Why:</strong> The bee's idle bob is a <strong>soft affordance cue</strong> — it signals interactivity without a tooltip. When tapped, cognates stagger in with individual delays, reinforcing that each language is a distinct destination.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ROADMAP
+════════════════════════════════════════════════════ -->
+<section class="roadmap">
+  <div class="inner">
+    <p class="section-label on-cream" style="text-align:center;">roadmap</p>
+    <h2 class="section-headline on-cream-h" style="font-style:italic;">Where this goes next.</h2>
+
+    <div class="roadmap-track">
+
+      <div class="roadmap-phase">
+        <div class="roadmap-dot dot-now">✓</div>
+        <div class="roadmap-content">
+          <p class="roadmap-phase-label">now · prototype</p>
+          <h3 class="roadmap-phase-title">Interactive Frontend</h3>
+          <p class="roadmap-phase-desc">Fully animated Figma-to-code prototype. All interactions, transitions, and components built in React + Framer Motion. Mock etymology data wired in.</p>
+          <div class="feature-pills">
+            <span class="feature-pill done">Landing screen</span>
+            <span class="feature-pill done">Etymology tree</span>
+            <span class="feature-pill done">Sibling reveal</span>
+            <span class="feature-pill done">Cognate view</span>
+            <span class="feature-pill done">Envelope + Berry</span>
+            <span class="feature-pill done">Poisson layout</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-phase">
+        <div class="roadmap-dot dot-next">2</div>
+        <div class="roadmap-content">
+          <p class="roadmap-phase-label">next · v1</p>
+          <h3 class="roadmap-phase-title">Real Data + Search</h3>
+          <p class="roadmap-phase-desc">Replace mock data with a live etymology API (Etymonline, Wiktionary, or a custom parser). Add search functionality to let users type any word.</p>
+          <div class="feature-pills">
+            <span class="feature-pill">Etymology API</span>
+            <span class="feature-pill">Search input</span>
+            <span class="feature-pill">Error states</span>
+            <span class="feature-pill">Loading animation</span>
+            <span class="feature-pill">Unknown word fallback</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-phase">
+        <div class="roadmap-dot dot-next">3</div>
+        <div class="roadmap-content">
+          <p class="roadmap-phase-label">next · v2</p>
+          <h3 class="roadmap-phase-title">Save, Share & Return</h3>
+          <p class="roadmap-phase-desc">Let users save trees they've grown, share a word's etymology as a card or link, and return to a personal garden of explored words.</p>
+          <div class="feature-pills">
+            <span class="feature-pill">Save a tree</span>
+            <span class="feature-pill">Share as image</span>
+            <span class="feature-pill">Shareable URL</span>
+            <span class="feature-pill">Word garden (history)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-phase">
+        <div class="roadmap-dot dot-future">4</div>
+        <div class="roadmap-content">
+          <p class="roadmap-phase-label">future</p>
+          <h3 class="roadmap-phase-title">Discovery & Community</h3>
+          <p class="roadmap-phase-desc">Daily word drops, curated word families (all words from "pater"), community annotations, and a recommendation engine for related words.</p>
+          <div class="feature-pills">
+            <span class="feature-pill dim">Daily word</span>
+            <span class="feature-pill dim">Word families</span>
+            <span class="feature-pill dim">Annotations</span>
+            <span class="feature-pill dim">Recommendations</span>
+            <span class="feature-pill dim">Collections</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- success metrics -->
+    <div class="metrics-row" style="color: var(--ink);">
+      <div class="metric-card">
+        <div class="metric-num">3+</div>
+        <p class="metric-label">words explored per session — the signal of curiosity, not task completion</p>
+        <p class="metric-note">north star metric</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">40%</div>
+        <p class="metric-label">of users expand at least one sibling or cognate — depth of engagement</p>
+        <p class="metric-note">engagement metric</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">D7</div>
+        <p class="metric-label">day-7 retention — language curiosity should build a habit</p>
+        <p class="metric-note">retention metric</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STACK
+════════════════════════════════════════════════════ -->
+<section class="stack-section">
+  <div class="stack-inner">
+    <p class="section-label on-dark" style="text-align:center; margin-bottom:14px;">built with</p>
+    <h2 style="font-family:'EB Garamond',serif; font-size:clamp(24px,3vw,36px); font-style:italic; color:var(--cream); margin-bottom:40px; font-weight:400;">A modern stack for an ancient subject.</h2>
+    <div class="badges">
+      <span class="badge badge-react">React 18</span>
+      <span class="badge badge-ts">TypeScript</span>
+      <span class="badge badge-motion">Framer Motion</span>
+      <span class="badge badge-vite">Vite</span>
+      <span class="badge badge-tw">Tailwind CSS v4</span>
+      <span class="badge badge-be">Backend — coming soon</span>
+    </div>
+    <p style="font-family:'EB Garamond',serif; font-style:italic; font-size:17px; color:rgba(245,245,220,0.55); line-height:1.7; max-width:520px; margin:0 auto;">
+      The prototype is fully interactive — every animation, transition, and component is live code, not a Figma mock.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">
+    <div style="display:flex; opacity:0.85;">
+      <div class="tile" style="transform:rotate(1deg); width:44px; height:44px;">
+        <svg width="44" height="44" viewBox="0 0 56 56"><path d="M 3,2 Q 28,1, 53,3 Q 54,28, 53,53 Q 28,54, 3,53 Q 2,28, 3,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg>
+        <span style="font-family:'Caveat',cursive; font-size:24px; color:#F5F5DC; position:absolute; z-index:1;">e</span>
+      </div>
+      <div class="tile" style="transform:rotate(-1.5deg); margin-left:-3px; width:44px; height:44px;">
+        <svg width="44" height="44" viewBox="0 0 56 56"><path d="M 2,3 Q 27,2, 54,2 Q 53,27, 54,54 Q 28,53, 2,54 Q 3,28, 2,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg>
+        <span style="font-family:'Caveat',cursive; font-size:24px; color:#F5F5DC; position:absolute; z-index:1;">t</span>
+      </div>
+      <div class="tile" style="transform:rotate(0.5deg); margin-left:-3px; width:44px; height:44px;">
+        <svg width="44" height="44" viewBox="0 0 56 56"><path d="M 2,2 Q 28,3, 54,3 Q 54,28, 53,54 Q 27,53, 3,53 Q 2,27, 2,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg>
+        <span style="font-family:'Caveat',cursive; font-size:24px; color:#F5F5DC; position:absolute; z-index:1;">y</span>
+      </div>
+      <div class="tile" style="transform:rotate(-0.8deg); margin-left:-3px; width:44px; height:44px;">
+        <svg width="44" height="44" viewBox="0 0 56 56"><path d="M 3,3 Q 28,2, 54,2 Q 53,28, 54,53 Q 28,54, 2,53 Q 3,27, 3,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg>
+        <span style="font-family:'Caveat',cursive; font-size:24px; color:#F5F5DC; position:absolute; z-index:1;">m</span>
+      </div>
+      <div class="tile" style="transform:rotate(1.2deg); margin-left:-3px; width:44px; height:44px;">
+        <svg width="44" height="44" viewBox="0 0 56 56"><path d="M 2,3 Q 28,2, 53,2 Q 54,27, 53,53 Q 27,54, 3,54 Q 2,28, 2,3 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg>
+        <span style="font-family:'Caveat',cursive; font-size:24px; color:#F5F5DC; position:absolute; z-index:1;">o</span>
+      </div>
+      <div class="tile" style="transform:rotate(-1.8deg); margin-left:-3px; width:44px; height:44px;">
+        <svg width="44" height="44" viewBox="0 0 56 56"><path d="M 3,2 Q 27,3, 54,3 Q 53,28, 54,54 Q 28,53, 2,54 Q 3,27, 3,2 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/></svg>
+        <span style="font-family:'Caveat',cursive; font-size:24px; color:#F5F5DC; position:absolute; z-index:1;">n</span>
+      </div>
+    </div>
+  </div>
+  <p class="footer-tagline">designed to make language feel alive</p>
+  <p class="footer-note">front-end prototype · UX/UI · product · backend coming soon</p>
+</footer>
+
+<script>
+  // Populate hero seed field
+  const seedField = document.querySelector('.seed-field');
+  const words = ['origin','root','source','genesis','ancient','derive','language',
+                 'lexicon','evolve','trace','semantic','lineage','prefix','morph',
+                 'cognate','inherit','transform','ancestor','symbol','word'];
+
+  words.forEach((word, i) => {
+    const el = document.createElement('div');
+    el.className = 'seed';
+    const x = 4 + (i * 4.7 + (i % 3) * 9) % 88;
+    const y = 6 + (i * 7.3 + (i % 5) * 7) % 84;
+    const dur = 2.8 + (i % 5) * 0.7;
+    const delay = (i % 7) * 0.45;
+    el.style.cssText = `left:${x}%; top:${y}%; animation-duration:${dur}s; animation-delay:${delay}s;`;
+
+    if (i % 3 === 2) {
+      el.innerHTML = `<svg width="28" height="40" viewBox="0 0 60 80">
+        <path d="M 30 5 Q 45 10, 50 30 Q 52 45, 48 55 Q 42 68, 30 72 Q 18 68, 12 55 Q 8 45, 10 30 Q 15 10, 30 5 Z" fill="none" stroke="#F5F5DC" stroke-width="1.5"/>
+        <path d="M 30 12 Q 30 30, 30 62" fill="none" stroke="#F5F5DC" stroke-width="1.2"/>
+        <path d="M 23 16 Q 23 34, 23 60" fill="none" stroke="#F5F5DC" stroke-width="1"/>
+        <path d="M 37 16 Q 37 34, 37 60" fill="none" stroke="#F5F5DC" stroke-width="1"/>
+      </svg>`;
+    } else {
+      el.style.fontFamily = "'Caveat', cursive";
+      el.style.fontSize = (13 + (i % 3) * 2) + 'px';
+      el.style.color = '#F5F5DC';
+      el.textContent = word;
+    }
+    seedField.appendChild(el);
+  });
+</script>
+
+</body>
+</html>
